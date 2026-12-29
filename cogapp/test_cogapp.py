@@ -977,6 +977,13 @@ class TestMain(TestCaseWithTempDir):
     def test_error_report(self):
         self.check_error_report()
 
+    def test_error_report_with_windows_drive(self):
+        fname = r"C:\work\example.cog"
+        source = "Title\n\n[[[cog\n1 / 0\n]]]\n[[[end]]]\n"
+        with self.assertRaises(CogUserException) as caught:
+            Cog().process_string(source, fname=fname)
+        self.assertIn(f'File "{fname}", line 4, in <module>', str(caught.exception))
+
     def test_error_report_with_prologue(self):
         self.check_error_report("-p", "#1\n#2")
 

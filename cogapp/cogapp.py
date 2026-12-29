@@ -617,7 +617,7 @@ def find_cog_source(frame_summary, prologue):
     prolines = prologue.splitlines()
     for filename, lineno, funcname, source in frame_summary:
         if not source:
-            m = re.search(r"^<cog ([^:]+):(\d+)>$", filename)
+            m = re.search(r"^<cog (.+):(\d+)>$", filename)
             if m:
                 if lineno <= len(prolines):
                     filename = "<prologue>"
